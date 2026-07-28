@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desafio R$ 5.050,00</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      color: #d9534f;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      max-width: 500px;
+      width: 100%;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s;
+    }
+
+    .cell:hover {
+      background-color: #f0f0f0;
+    }
+
+    .cell.marked {
+      background-color: #f1c40f; /* Cor amarela como na foto */
+      color: #000;
+      text-decoration: line-through;
+    }
+
+    .status {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      background: white;
+      padding: 15px 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .status span {
+      color: #27ae60;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>R$ 5.000,00</h1>
+  <div class="subtitle">🎄 até o Natal 🎄</div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="status">
+    Total Economizado: <span id="total">R$ 0,00</span> / R$ 5.050,00
+  </div>
+
+  <script>
+    const grid = document.getElementById('grid');
+    const totalEl = document.getElementById('total');
+    let total = 0;
+
+    // Carregar progresso do localStorage (se houver)
+    const savedState = JSON.parse(localStorage.getItem('desafio_5k')) || {};
+
+    for (let i = 1; i <= 100; i++) {
+      const cell = document.createElement('div');
+      cell.classList.add('cell');
+      cell.innerText = i;
+
+      // Se já estava marcado anteriormente
+      if (savedState[i]) {
+        cell.classList.add('marked');
+        total += i;
+      }
+
+      cell.addEventListener('click', () => {
+        if (cell.classList.contains('marked')) {
+          cell.classList.remove('marked');
+          total -= i;
+          savedState[i] = false;
+        } else {
+          cell.classList.add('marked');
+          total += i;
+          savedState[i] = true;
+        }
+
+        // Salvar no navegador e atualizar o total
+        localStorage.setItem('desafio_5k', JSON.stringify(savedState));
+        totalEl.innerText = `R$ ${total.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+      });
+
+      grid.appendChild(cell);
+    }
+
+    totalEl.innerText = `R$ ${total.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+  </script>
+
+</body>
+</html>
